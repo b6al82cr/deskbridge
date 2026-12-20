@@ -1,0 +1,70 @@
+DeskBridge 1.1.8
+Copyright © 2026 DeskBridge.
+
+This software is a modified distribution of RustDesk.
+RustDesk is Copyright © 2026 Purslane Tech Pte. Ltd. and is licensed under the
+GNU Affero General Public License, version 3 (AGPL-3.0).
+The full license text is included in the file LICENCE in this directory.
+DeskBridge is provided without warranty; see AGPL-3.0.
+
+Corresponding source code for this build:
+https://github.com/b6al82cr/deskbridge
+Tag v1.1.8 (built 2026-12-21)
+
+The repository contains the complete corresponding source for this
+distribution, including the generated flutter_rust_bridge bindings used by
+this build and the modified libs/hbb_common crate (based on
+https://github.com/rustdesk/hbb_common commit
+fae47e024dd83cef6aaecde0aa7d11731df11649).
+
+Changes in this distribution include the DeskBridge desktop appearance,
+window title and branding, the DeskBridge Windows service identity, the
+custom ID rules and UDP custom-ID registration, password verification
+modes, session labels and network monitor, incoming sessions that skip the
+connection manager window without ending the session when the hidden
+manager exits, saved-device aliases in session titles, 1-16 character IDs,
+map keyboard mode for DeskBridge 1.0 peers, remote IME handling, service
+installation that registers the running copy instead of a stale
+InstallLocation, upgrades that default to the previous install directory
+when it still exists, and the NSIS installer. DeskBridge 1.1.8 additionally
+includes the enhanced privacy mode (pure black default privacy screen,
+input-activity hint overlay, session toolbar privacy indicator, and a
+separately configured privacy exit password required to leave privacy mode),
+the host audio mute option (mute_host_audio in the peer configuration and
+libs/hbb_common), the host-side mouse wheel reverse option, session
+usability changes (TCP tunnel wording, session count and close-all-sessions
+button, one-time password copy, restoring the remote resolution when a
+session ends, and one-click SSH), and the UDP media relay pilot
+(udp-media-relay build feature, UDP transport and flow-control changes).
+
+---
+
+DeskBridge 1.1.8
+版权所有 © 2026 DeskBridge。
+
+本软件是 RustDesk 的修改分发版本。
+RustDesk 版权所有 © 2026 Purslane Tech Pte. Ltd.，以 GNU Affero 通用公共许可证
+第三版（AGPL-3.0）授权。完整许可证文本见本目录的 LICENCE 文件。
+本构建不提供担保；详见 AGPL-3.0。
+
+本构建的对应源码：
+https://github.com/b6al82cr/deskbridge
+标签 v1.1.8（构建日期 2026-12-21）
+
+本仓库包含本分发版的完整对应源码，包括本构建使用的 flutter_rust_bridge
+生成桥接文件，以及修改过的 libs/hbb_common（基于
+https://github.com/rustdesk/hbb_common 提交
+fae47e024dd83cef6aaecde0aa7d11731df11649）。
+
+本分发版修改了 DeskBridge 桌面外观、窗口标题与品牌、Windows 服务身份、
+自定义 ID 规则与 UDP 自定义 ID 注册、密码验证方式、会话标题与网络监控、
+密码连接直接进入且不显示接入窗口（隐藏的接入窗口进程退出不再断开会话）、
+会话标题使用设备备注名、1–16 位 ID、DeskBridge 1.0 对端的映射键盘模式、
+远端输入法处理、服务安装注册当前运行副本而不是过期的 InstallLocation、
+升级时默认沿用仍然存在的旧安装目录，以及 NSIS 安装包。DeskBridge 1.1.8
+还包含增强的隐私模式（默认纯黑防窥画面、鼠标键盘活动提示动画、会话工具栏
+防窥提示、独立设置的防窥退出密码，退出防窥模式需要验证该密码）、被控端
+音频静音选项（对端配置与 libs/hbb_common 中的 mute_host_audio）、被控端
+生效的鼠标滚轮反向选项、会话体验改进（TCP 隧道文案、会话数与关闭所有
+连接按钮、一次性密码复制、退出会话恢复被控端分辨率、一键 SSH），以及
+UDP 媒体中继试验特性（udp-media-relay 构建特性、UDP 传输与流控改进）。

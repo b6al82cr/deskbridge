@@ -1,0 +1,73 @@
+name: build RustDeskTempTopMostWindow
+
+on:
+  workflow_call:
+    inputs:
+        upload-artifact:
+          type: boolean
+          default: true
+        target:
+            description: 'Target'
+            required: true
+            type: string
+            default: 'windows-2022'
+        configuration:
+            description: 'Configuration'
+            required: true
+            type: string
+            default: 'Release'
+        platform:
+            description: 'Platform'
+            required: true
+            type: string
+            default: 'x64'
+        target_version:
+            description: 'TargetVersion'
+            required: true
+            type: string
+            default: 'Windows10'
+
+env:
+  project_path: WindowInjection/WindowInjection.vcxproj
+
+jobs:
+  build-RustDeskTempTopMostWindow:
+    runs-on: ${{ inputs.target }}
+    strategy:
+        fail-fast: false
+    env:
+      build_output_dir: RustDeskTempTopMostWindow/WindowInjection/${{ inputs.platform }}/${{ inputs.configuration }}
+    steps:
+      - name: Check out DeskBridge privacy artwork
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@6fb02220983dee41ce7ae257b6f4d8f9bf5ed4ce # v2
+
+      - name: Download the source code
+        run: |
+          git clone https://github.com/rustdesk-org/RustDeskTempTopMostWindow RustDeskTempTopMostWindow
+
+      - name: Apply the DeskBridge privacy screen to the pinned project
+        shell: pwsh
+        run: |
+          git -C RustDeskTempTopMostWindow checkout --detach ecd8d6a139eee76845ea66423fb739af450fda90
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./res/deskbridge-privacy/embed-default.ps1 -UpstreamDirectory RustDeskTempTopMostWindow
+          ./res/deskbridge-privacy/apply-local-screen.ps1 -UpstreamDirectory RustDeskTempTopMostWindow
+          ./res/deskbridge-privacy/apply-activity-hint.ps1 -UpstreamDirectory RustDeskTempTopMostWindow
+
+      - name: Build the project
+        working-directory: RustDeskTempTopMostWindow
+        run: |
+          msbuild ${{ env.project_path }} -p:Configuration=${{ inputs.configuration }} -p:Platform=${{ inputs.platform }} /p:TargetVersion=${{ inputs.target_version }}
+
+      - name: Archive build artifacts
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: ${{ inputs.upload-artifact }}
+        with:
+            name: topmostwindow-artifacts-${{ inputs.platform }}
+            path: |
+              ./${{ env.build_output_dir }}/WindowInjection.dll

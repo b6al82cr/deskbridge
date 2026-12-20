@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>桌桥 DeskBridge · 交互原型</title>
+<link rel="stylesheet" href="./style.css?v=8.1">
+<script src="./app.js?v=8.1" defer></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 28 28"><path d="M12 7H6.5A2.5 2.5 0 0 0 4 9.5v9A2.5 2.5 0 0 0 6.5 21H12m4-14h5.5A2.5 2.5 0 0 1 24 9.5v9a2.5 2.5 0 0 1-2.5 2.5H16M9 14h10m-3-3 3 3-3 3"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3.5 10 12 3l8.5 7v9A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19zM9 20.5V24h6v6.5"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.7"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 2"/></symbol>
+  <symbol id="settings" viewBox="0 0 24 24"><path d="m9.6 3 4.8 0 .7 2.6 2.1 1.2 2.6-.7 2.4 4.1-1.9 1.9v2.4l1.9 1.8-2.4 4.1-2.6-.7-2.1 1.2-.7 2.1H9.6l-.7-2.1-2.1-1.2-2.6.7-2.4-4.1 1.9-1.8v-2.4l-1.9-1.9 2.4-4.1 2.6.7 2.1-1.2z" transform="translate(1.7 0) scale(.86)"/><circle cx="12" cy="11" r="3"/></symbol>
+  <symbol id="monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2.2"/><path d="M12 17v4m-4 0h8"/></symbol>
+  <symbol id="laptop" viewBox="0 0 24 24"><path d="M5 17V6a1.5 1.5 0 0 1 1.5-1.5h11A1.5 1.5 0 0 1 19 6v11M2.5 17h19v1a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="windows-mark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M0 0h11.4v11.4H0zm12.6 0H24v11.4H12.6zM0 12.6h11.4V24H0zm12.6 0H24V24H12.6z"/></symbol>
+  <symbol id="apple-mark" viewBox="0 11.9 14 16.6"><path fill="currentColor" stroke="none" d="m13.0729 17.6825a3.61 3.61 0 0 0 -1.7248 3.0365 3.5132 3.5132 0 0 0 2.1379 3.2223 8.394 8.394 0 0 1 -1.0948 2.2618c-.6816.9812-1.3943 1.9623-2.4787 1.9623s-1.3633-.63-2.613-.63c-1.2187 0-1.6525.6507-2.644.6507s-1.6834-.9089-2.4787-2.0243a9.7842 9.7842 0 0 1 -1.6628-5.2776c0-3.0984 2.014-4.7405 3.9969-4.7405 1.0535 0 1.9314.6919 2.5924.6919.63 0 1.6112-.7333 2.8092-.7333a3.7579 3.7579 0 0 1 3.1604 1.5802zm-3.7284-2.8918a3.5615 3.5615 0 0 0 .8469-2.22 1.5353 1.5353 0 0 0 -.031-.32 3.5686 3.5686 0 0 0 -2.3445 1.2084 3.4629 3.4629 0 0 0 -.8779 2.1585 1.419 1.419 0 0 0 .031.2892 1.19 1.19 0 0 0 .2169.0207 3.0935 3.0935 0 0 0 2.1586-1.1368z"/></symbol>
+  <symbol id="dock-toggle" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M7.5 12h.01m4.49 0h.01m4.49 0h.01" stroke-width="2.8"/></symbol>
+  <symbol id="rotate" viewBox="0 0 24 24"><path d="M13 4h4a4 4 0 0 1 4 4v2m-3-3 3 3 2-3M4 10h7a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 11 20H4a1.5 1.5 0 0 1-1.5-1.5v-7A1.5 1.5 0 0 1 4 10Zm4 0V5.5A1.5 1.5 0 0 1 9.5 4H11"/></symbol>
+  <symbol id="volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 10l4 4m0-4-4 4"/></symbol>
+  <symbol id="exit" viewBox="0 0 24 24"><path d="M12 5H5v14h7m-2-7h11m-4-4 4 4-4 4"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5s9.5 5.5 9.5 5.5-3.5 5.5-9.5 5.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 4.5 2.6 7.6 8 10 5.4-2.4 8-5.5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 6h4m4 0h8M4 12h9m4 0h3M4 18h2m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M19.2 9a7.5 7.5 0 1 0 .2 5.6M19.5 4.5V9H15"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m14.5 5.5 4 4M5 15l-1 5 5-1L20 8a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15Z"/></symbol>
+  <symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m4 17 5-4 3 2 4-5 5 6"/></symbol>
+  <symbol id="transfer" viewBox="0 0 24 24"><path d="M7 7h13m-4-4 4 4-4 4M17 17H4m4-4-4 4 4 4"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 4h9l5 5v11H5zM14 4v5h5M8 13h8m-8 3h6"/></symbol>
+  <symbol id="tap" viewBox="0 0 24 24"><path d="M9 13V5a2 2 0 1 1 4 0v7l2-1 4 1v4l-2 4h-6l-5-6a1.6 1.6 0 0 1 2-2z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.3"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7.7" r="3.4"/><path d="M5 20v-1.4a4.7 4.7 0 0 1 4.7-4.7h4.6a4.7 4.7 0 0 1 4.7 4.7V20"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/></symbol>
+  <symbol id="keypad" viewBox="0 0 24 24"><path d="M7 4 5 20M17 4l-2 16M4 9h16M3 15h16"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.7V27"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M11 3.5 12.8 9l5.7 2-5.7 1.8L11 18.5l-1.8-5.7L3.5 11l5.7-2L11 3.5ZM19 15v6m-3-3h6"/></symbol>
+  <symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5.5" width="20" height="13" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 15.5h8"/></symbol>
+  <symbol id="cursor" viewBox="0 0 24 24"><path d="m5 3 14 11-6 .7-2.9 5.3L5 3Z"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/></symbol>
+  <symbol id="signal" viewBox="0 0 24 24"><path d="M4 19v-3m5 3v-6m5 6V9m5 10V5"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol>
+</svg>
+<header class="preview" aria-label="原型预览设置">
+  <div class="preview-info"><span class="preview-mark"><svg class="icon"><use href="#logo"/></svg></span><strong>DeskBridge</strong><span class="preview-tag">交互原型 · V8.1</span></div>
+  <div class="preview-controls" role="group" aria-label="预览设备">
+    <button type="button" data-preview="desktop" aria-pressed="true"><svg class="icon"><use href="#monitor"/></svg>桌面</button>
+    <button type="button" data-preview="phone" aria-pressed="false"><svg class="icon"><use href="#phone"/></svg>竖屏</button>
+    <button type="button" data-preview="landscape" aria-pressed="false"><svg class="icon preview-rotate"><use href="#phone"/></svg>横屏</button>
+  </div>
+  <span class="preview-mode"><i></i> 演示模式</span>
+</header>
+<div class="showcase" id="showcase" data-view="desktop">
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon"><svg class="icon"><use href="#logo"/></svg></span><div><strong>桌桥远控</strong><span>DESKBRIDGE</span></div></div>
+      <div class="nav-caption">工作台</div>
+      <nav class="side-nav" id="side-nav" aria-label="主导航"></nav>
+      <div class="sidebar-foot"><span class="connection-light"></span><div><strong>演示环境</strong><span>仅使用示例设备</span></div></div>
+    </aside>
+    <section class="body" id="body">
+      <div class="appbar"><span class="appbar-label"><svg class="icon"><use href="#logo"/></svg><strong id="crumb">连接</strong></span><button type="button" class="icon-soft" data-action="theme" aria-label="外观设置" title="外观设置"><svg class="icon"><use href="#moon"/></svg></button></div>
+      <main id="main"></main>
+    </section>
+    <nav class="bottom-nav" id="bottom-nav" aria-label="手机导航"></nav>
+    <section class="session" id="session" aria-label="远控会话" hidden></section>
+    <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+<div id="device-menu" class="device-menu" role="group" aria-label="设备操作" hidden></div>
+</body>
+</html>
